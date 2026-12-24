@@ -2,57 +2,44 @@
 @tailwind components;
 @tailwind utilities;
 
+@layer base {
+  body {
+    @apply bg-base-200 text-base-content antialiased;
+  }
 
-.no-scrollbar::-webkit-scrollbar {
-  display:  none;
-  background-color: black
+  :focus-visible {
+    @apply outline outline-2 outline-offset-2 outline-accent;
+  }
 }
 
-@layer base {
-    h1 {
-      @apply text-4xl font-bold text-gray-800;
-    }
-  
-    body {
-      @apply bg-gray-50 text-gray-900;
-    }
-    *{
-        @apply box-border
-    }
+@layer components {
+  .text-field {
+    @apply h-12 w-full rounded-lg border border-base-content/40 bg-base-100 px-3.5 text-base
+      placeholder:text-base-content/60
+      focus:border-accent focus:outline focus:outline-1 focus:outline-offset-0 focus:outline-accent;
   }
 
-  @layer components {
-    .btn {
-      @apply px-4  bg-blue-600 hover:bg-blue-800 py-1 rounded-md font-semibold transition-all;
-    }
-  
-    .btn-primary {
-      @apply bg-blue-600 text-white hover:bg-blue-700;
-    }
-  
-    .btn-secondary {
-      @apply bg-gray-200 text-gray-800 hover:bg-gray-300;
-    }
+  .text-field[aria-invalid="true"] {
+    @apply border-error focus:outline-error;
   }
 
-  @layer utilities {
-    .text-shadow {
-      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
-    }
-  
-    .text-shadow-lg {
-      text-shadow: 4px 4px 8px rgba(0, 0, 0, 0.6);
-    }
-  
-    .bg-gradient-custom {
-      background: linear-gradient(to right, #ff7e5f, #feb47b);
-    }
-    .mt-1 {
-           margin-top: 6px;
-    }
-   
+  .icon-button {
+    @apply grid h-11 w-11 flex-none place-items-center rounded-full text-xl
+      transition-colors hover:bg-base-content/10;
   }
-  .scrollbar-none {
-    scrollbar-width: none; /* Firefox */
-    -ms-overflow-style: none; /* IE 10+ */
+
+  .scroll-thin {
+    scrollbar-width: thin;
+    scrollbar-color: oklch(var(--bc) / 0.25) transparent;
   }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

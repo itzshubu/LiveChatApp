@@ -1,36 +1,39 @@
-import React, { useEffect, useState } from 'react'
-import Search from './search'
-import User   from './users'
-import Logout from './logout'
-import Usegetallusers from '../../context/Usegetallusers'
+import { useState } from "react";
+import Search from "./search";
+import Users from "./users";
+import Logout from "./logout";
+import Avatar from "../../components/Avatar";
+import Usegetallusers from "../../context/Usegetallusers";
+import { useAuth } from "../../context/AuthProviderContext";
 
-const left = () => {
-  
-    let [usersdata , loading] =  Usegetallusers()
- 
+const Left = ({ onOpenChat }) => {
+  const [usersdata, loading, failed] = Usegetallusers();
+  const [authUser] = useAuth();
+  const [searchword, setsearchword] = useState("");
 
-  const [searchword , setsearchword] = useState("") 
- 
-  usersdata.sort((a,b)=>{
-    const aStartsWith = a.fullname.toLowerCase().startsWith(searchword.toLowerCase())
-    const bStartsWith = b.fullname.toLowerCase().startsWith(searchword.toLowerCase())
-     
-    if(aStartsWith && !bStartsWith){
-          return -1
-    } else if(!aStartsWith && bStartsWith){
-           return 1
-    } else {
-      return 0
-    }
-  })
+  const word = searchword.trim().toLowerCase();
+  const matches = usersdata.filter(
+    ({ fullname, email }) =>
+      fullname?.toLowerCase().includes(word) || email?.toLowerCase().includes(word)
+  );
 
   return (
-    <div className='bg-black w-full sm:w-[30%] text-white'>
-     <Search value={{searchword , setsearchword}}/>
-     <User usersdata={usersdata}/>
-     <Logout/>
-    </div>
-  )
-}
+    <>
+      <header className="flex h-16 flex-none items-center gap-3 px-4">
+        <Avatar user={authUser.user} />
+        <p className="min-w-0 flex-1 truncate font-semibold">{authUser.user.fullname}</p>
+        <Logout />
+      </header>
+      <Search value={{ searchword, setsearchword }} />
+      <Users
+        usersdata={matches}
+        loading={loading}
+        failed={failed}
+        searching={word !== ""}
+        onOpenChat={onOpenChat}
+      />
+    </>
+  );
+};
 
-export default left
+export default Left;
