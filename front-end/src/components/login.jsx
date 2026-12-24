@@ -1,98 +1,72 @@
 import axios from "axios";
-import React from "react";
 import { useForm } from "react-hook-form";
-import {useAuth} from "../context/AuthProviderContext"
 import { Link } from "react-router-dom";
 import toast from "react-hot-toast";
+import { useAuth } from "../context/AuthProviderContext";
+import AuthLayout from "./AuthLayout";
+import Field from "./Field";
 
-
-const login = () => {
-  const [authUser, setAuthUser] = useAuth()
-  console.log("inlogin",authUser)
+const Login = () => {
+  const [, setAuthUser] = useAuth();
   const {
     register,
     handleSubmit,
-    watch,
     formState: { errors, isSubmitting },
   } = useForm();
 
-
-  const Submit = async (data) => {
-    console.log(data);
-    let userdata = {
-      email: data.email,
-      password: data.password,
-    };
-    // let userdata2 = JSON.stringify(userdata);
-    // console.log(userdata2);
-    await axios
-      .post("/api/user/login", userdata)
-      .then((response) => {
-        if(response.data){
-               toast.success('user login succesfully')
-        }
-        localStorage.setItem("ChatApp",JSON.stringify(response.data))
-        setAuthUser(response.data)
-      })
-      .catch((error) => {
-        if (error.response) {
-          toast.error("error :" + error.response.data.error);
-        }
-      });
+  const submit = async ({ email, password }) => {
+    try {
+      const response = await axios.post("/api/user/login", { email, password });
+      localStorage.setItem("ChatApp", JSON.stringify(response.data));
+      toast.dismiss(); // clear errors from earlier attempts
+      toast.success("Logged in");
+      setAuthUser(response.data);
+    } catch (error) {
+      toast.error(
+        error.response?.data?.error || "Couldn't reach the server. Please try again."
+      );
+    }
   };
 
   return (
-    <div className="flex h-screen justify-center items-center">
-      <form
-        onSubmit={handleSubmit(Submit)}
-        className="border-[2px] text-center  border-black p-2"
-      >
-        <h2 className="font-bold text-xl">Login form</h2>
-        <div className="p-2">
-          <input
-            placeholder="Email"
-            {...register("email", {
-              required: { value: true, message: "email cannot be empty" },
-              pattern: {
-                value: /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/,
-                message: "Enter a valid email address",
-              },
-            })}
-          />
-        </div>
-        {errors.email && <p className="bg-red-600">{errors.email.message}</p>}
-        <div className="p-2">
-          <input
-            placeholder="Password"
-            type="password"
-            {...register("password", {
-              required: { value: true, message: "password cannot be empty" },
-              minLength: {
-                value: 6,
-                message: "minimun length of password is 6",
-              },
-              maxLength: {
-                value: 10,
-                message: "maximum length of password is 10",
-              },
-            })}
-          />
-        </div>
-        {errors.password && (
-          <p className="bg-red-600">{errors.password.message}</p>
-        )}
-        <p>
-          New user ? <Link to="/signup" className="text-blue-600 underline">signup</Link>
-        </p>
-        <input
-          type="submit"
-          disabled={isSubmitting}
-          value={"Login"}
-          className="m-2 w-[80%] border-[1px] border-blue-700 bg-blue-700 hover:bg-white"
+    <AuthLayout title="Log in" subtitle="Pick up your conversations where you left them.">
+      <form onSubmit={handleSubmit(submit)} noValidate className="space-y-5">
+        <Field
+          label="Email"
+          type="email"
+          autoComplete="email"
+          error={errors.email}
+          {...register("email", {
+            required: "Enter your email",
+            pattern: {
+              value: /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/,
+              message: "Enter a valid email address",
+            },
+          })}
         />
+        <Field
+          label="Password"
+          type="password"
+          autoComplete="current-password"
+          error={errors.password}
+          {...register("password", {
+            required: "Enter your password",
+            minLength: { value: 6, message: "Password must be at least 6 characters" },
+            maxLength: { value: 10, message: "Password can be at most 10 characters" },
+          })}
+        />
+        <button type="submit" disabled={isSubmitting} className="btn btn-primary w-full text-base">
+          {isSubmitting ? "Logging in..." : "Log in"}
+        </button>
       </form>
-    </div>
+      <p className="mt-6 text-base-content/75">
+        New here?{" "}
+        <Link to="/signup" className="font-medium text-accent underline underline-offset-4">
+          Create an account
+        </Link>
+      </p>
+    </AuthLayout>
   );
 };
 
-export default login;
+export default Login;

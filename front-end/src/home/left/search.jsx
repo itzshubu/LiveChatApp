@@ -1,19 +1,23 @@
-import React from "react";
-import { FaSearch } from "react-icons/fa";
+import { FiSearch } from "react-icons/fi";
 
-const search = ({value}) => {
-  console.log("i am search")
-  const {searchword , setsearchword} = value
+const Search = ({ value }) => {
+  const { searchword, setsearchword } = value;
   return (
-    <div className="flex gap-3 justify-around items-center p-3 h-[10vh]">
-      <label className="input input-bordered w-[88%] flex items-center gap-2">
-        <input type="text" value={searchword} onChange={(e)=>setsearchword(e.target.value)} className="grow w-full  text-white" placeholder="Search" />
-      </label>
-      <div className="w-[20%]">
-      <FaSearch className="text-white text-[35px] hover:bg-gray-600" />
-      </div>
+    <div className="relative flex-none px-4 pb-3 pt-1">
+      <FiSearch
+        aria-hidden="true"
+        className="pointer-events-none absolute left-7 top-[1.05rem] text-lg text-base-content/70"
+      />
+      <input
+        type="search"
+        value={searchword}
+        onChange={(e) => setsearchword(e.target.value)}
+        aria-label="Search people"
+        placeholder="Search people"
+        className="text-field !h-11 !pl-10"
+      />
     </div>
   );
 };
 
-export default search;
+export default Search;

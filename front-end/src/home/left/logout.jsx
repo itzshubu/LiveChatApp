@@ -1,26 +1,24 @@
-import React from "react";
-import { use } from "react";
 import toast from "react-hot-toast";
-import { RiLogoutCircleLine } from "react-icons/ri";
+import { FiLogOut } from "react-icons/fi";
 
-const logout = () => {
-  console.log("i am in logout");
-  async function logout1() {
+const Logout = () => {
+  async function logout() {
     try {
-      let response = await fetch("api/user/logout", { method: "POST" });
-      let data = await response.json();
-      toast.success(data.message);
+      const response = await fetch("/api/user/logout", { method: "POST" });
+      if (!response.ok) throw new Error(`Logout failed: ${response.status}`);
       localStorage.clear();
       location.reload();
     } catch (error) {
       console.log(error.message);
+      toast.error("Couldn't log you out. Please try again.");
     }
   }
+
   return (
-    <div className="flex justify-center h-[10vh] items-center">
-      <RiLogoutCircleLine onClick={logout1} className="text-[50px] h-full" />
-    </div>
+    <button type="button" onClick={logout} aria-label="Log out" title="Log out" className="icon-button">
+      <FiLogOut />
+    </button>
   );
 };
 
-export default logout;
+export default Logout;

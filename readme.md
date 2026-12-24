@@ -23,12 +23,12 @@ LiveChatApp is a real-time chat application that enables users to communicate in
    git clone https://github.com/itzshubu/LiveChatApp.git
    cd LiveChatApp
 2. **Set up your environment variables:**
-*Create a .env file in the root directory and add the following:*
+*Create a .env file in the back-end directory and add the following:*
 
    ```bash
-    MONGODB_URL=your_mongodb_connection_string
-   JWT_SECRET=your_jwt_secret_key
-   PORT=3000
+    MONGODB_URI=mongodb://127.0.0.1:27017/livechat
+   JWT_TOKEN=your_jwt_secret_key
+   PORT=5001
 
 
 ### Customization Instructions:

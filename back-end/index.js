@@ -1,3 +1,4 @@
+import "./slowBufferFix.js"
 import express from "express" 
 import mongoose from "mongoose"
 import cors from "cors"
@@ -27,7 +28,7 @@ app.use("/message",messageRoute)
 
 app.get('/', (req, res) => {
     // console.log(process.env.PORT)
-  res.send('Hello World!')
+  res.send('Hello World! This is the backend server for the chat application.');
 })
 
 server.listen(port, () => {

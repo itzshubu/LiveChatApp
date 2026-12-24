@@ -17,7 +17,7 @@ export const SocketContextProvider = ({ children }) => {
   useEffect(() => {
     // console.log(authUser);
     if (authUser) {
-      const socket = io("http://localhost:5000", {
+      const socket = io("http://localhost:5001", {
         query: {
           userId: authUser.user._id,
         },
